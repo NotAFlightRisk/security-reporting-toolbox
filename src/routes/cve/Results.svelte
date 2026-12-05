@@ -3,6 +3,7 @@
   import SourceState from '#lib/components/SourceState.svelte';
   import { formatDate, plural } from '#lib/format.ts';
   import type { Outcome } from '#lib/net/fetch.ts';
+  import { scrollable } from '#lib/scrollable.ts';
   import { pageSize, type NvdPage } from '#lib/sources/nvd.ts';
   import { headlineScore } from '#lib/sources/summary.ts';
 
@@ -36,8 +37,9 @@
       {what}{outcome.data.total ? `, newest first (page ${page + 1} of ${pages})` : ''}.
     </p>
     {#if outcome.data.items.length}
-      <div class="scroll">
+      <div class="scroll" {@attach scrollable}>
         <table>
+          <caption class="visually-hidden">Search results</caption>
           <thead>
             <tr>
               <th scope="col">CVE</th>

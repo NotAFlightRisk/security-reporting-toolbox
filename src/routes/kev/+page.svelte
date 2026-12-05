@@ -9,6 +9,7 @@
   import { cveIds } from '#lib/ids.ts';
   import type { Outcome } from '#lib/net/fetch.ts';
   import { pageIndex, param, setParams } from '#lib/query.svelte.ts';
+  import { scrollable } from '#lib/scrollable.ts';
   import { crossCheck, filterKev, loadKev, type KevCatalogue } from '#lib/sources/kev.ts';
   import { lookupNvd, type NvdCve } from '#lib/sources/nvd.ts';
   import { tool } from '#lib/tools.ts';
@@ -189,8 +190,9 @@
       </p>
 
       {#if shown.length}
-        <div class="scroll">
+        <div class="scroll" {@attach scrollable}>
           <table>
+            <caption class="visually-hidden">KEV catalogue</caption>
             <thead>
               <tr>
                 <th scope="col">CVE</th>

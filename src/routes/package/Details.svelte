@@ -6,6 +6,7 @@
   import { formatDate, plural } from '#lib/format.ts';
   import { purlFor } from '#lib/packages/identify.ts';
   import { details, lookup, type Lookup, type PackageInfo } from '#lib/packages/registry.ts';
+  import { scrollable } from '#lib/scrollable.ts';
   import { isPrerelease, sameVersion, schemes } from '#lib/versions/schemes.ts';
 
   let {
@@ -175,7 +176,7 @@
   {:else if info}
     <section class="releases" aria-label="Releases">
       <h3 class="label">{plural(info.releases.length, 'release')}, newest first</h3>
-      <div class="scroll">
+      <div class="scroll" {@attach scrollable}>
         <table>
           <thead>
             <tr>

@@ -5,6 +5,7 @@
   import Stamp from '#lib/components/Stamp.svelte';
   import { formatDate, percent } from '#lib/format.ts';
   import { cveId, ghsaId, osvId } from '#lib/ids.ts';
+  import { scrollable } from '#lib/scrollable.ts';
   import type { Lookup } from '#lib/sources/lookup.svelte.ts';
   import { groupReferences } from '#lib/sources/references.ts';
   import {
@@ -278,7 +279,7 @@
   {#if weaknesses.length}
     <section aria-labelledby="weaknesses">
       <h3 id="weaknesses">Weaknesses</h3>
-      <div class="scroll">
+      <div class="scroll" {@attach scrollable}>
         <table>
           <thead>
             <tr><th scope="col">CWE</th><th scope="col">Name</th><th scope="col">Said by</th></tr>
@@ -305,7 +306,7 @@
     <section aria-labelledby="affected">
       <h3 id="affected">Affected</h3>
       {#each sources.advisories.filter((item) => item.packages.length) as item (item.ghsa)}
-        <div class="scroll">
+        <div class="scroll" {@attach scrollable}>
           <table>
             <caption>
               Packages, from <a href={item.url} target="_blank" rel="external">{item.ghsa}</a>
@@ -343,7 +344,7 @@
         </div>
       {/each}
       {#if record?.affected.length}
-        <div class="scroll">
+        <div class="scroll" {@attach scrollable}>
           <table>
             <caption>Products, from the CNA</caption>
             <thead>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import UsageTag from '#lib/cwe/UsageTag.svelte';
+  import { scrollable } from '#lib/scrollable.ts';
 
   // a real chain from MITRE's research view, broadest first
   const ladder = [
@@ -93,7 +94,7 @@
 
 <section>
   <h2>Common mistakes</h2>
-  <div class="scroll">
+  <div class="scroll" {@attach scrollable}>
     <table>
       <thead>
         <tr><th scope="col">Instead of</th><th scope="col">Try</th></tr>
@@ -137,7 +138,7 @@
 
 <section>
   <h2>Which view to browse</h2>
-  <div class="scroll">
+  <div class="scroll" {@attach scrollable}>
     <table>
       <tbody>
         {#each views as [id, view, use] (id)}

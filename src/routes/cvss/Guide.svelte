@@ -1,4 +1,6 @@
 <script lang="ts" module>
+  import { scrollable } from '#lib/scrollable.ts';
+
   const answers = [
     {
       question: 'Should I use CVSS 3.1 or 4.0?',
@@ -34,7 +36,7 @@
     worst case: the most likely config in which the bug is actually exploitable, with no extra
     defences assumed and no chaining with other bugs.
   </p>
-  <div class="scroll">
+  <div class="scroll" {@attach scrollable}>
     <table>
       <thead>
         <tr><th scope="col">When</th><th scope="col">3.1</th><th scope="col">4.0</th></tr>
@@ -105,7 +107,7 @@
 
 <section>
   <h2>What changed in 4.0</h2>
-  <div class="scroll">
+  <div class="scroll" {@attach scrollable}>
     <table>
       <thead>
         <tr><td></td><th scope="col">3.1</th><th scope="col">4.0</th></tr>

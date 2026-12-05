@@ -1,5 +1,6 @@
 <script lang="ts">
   import { formatDate, percent, plural } from '#lib/format.ts';
+  import { scrollable } from '#lib/scrollable.ts';
   import type { EpssPoint } from '#lib/sources/epss.ts';
 
   let { cve, points }: { cve: string; points: EpssPoint[] } = $props();
@@ -59,7 +60,7 @@
   </div>
   <details>
     <summary>Daily values</summary>
-    <div class="scroll">
+    <div class="scroll" {@attach scrollable}>
       <table>
         <thead>
           <tr><th scope="col">Date</th><th scope="col">EPSS</th><th scope="col">Percentile</th></tr>
