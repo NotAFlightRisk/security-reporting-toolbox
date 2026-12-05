@@ -3,6 +3,7 @@ import { getJson, type Outcome } from '#lib/net/fetch.ts';
 import {
   cvssVersion,
   english,
+  httpUrl,
   list,
   parsed,
   text,
@@ -90,7 +91,7 @@ function weaknesses(problemTypes: unknown): Weakness[] {
 
 function references(refs: unknown): Reference[] {
   return list<Json>(refs)
-    .filter((ref) => text(ref?.url))
+    .filter((ref) => httpUrl(ref?.url))
     .map((ref) => ({
       url: text(ref.url),
       name: text(ref.name) || undefined,

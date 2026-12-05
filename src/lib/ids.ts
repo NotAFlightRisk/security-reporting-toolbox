@@ -63,7 +63,7 @@ export type Detected =
 export function detect(input: string): Detected | null {
   const text = tidy(input);
   if (!text) return null;
-  if (/^CVSS:[34]\.\d\//i.test(text) || /^\(?AV:[NALP]\/AC:[LMH]\//.test(text)) {
+  if (/^CVSS:[34]\.\d\//i.test(text) || /^\(?AV:[NALP]\/AC:[LMH]\//i.test(text)) {
     return { kind: 'cvss', vector: text };
   }
   if (/^pkg:/i.test(text)) return { kind: 'purl', purl: text };

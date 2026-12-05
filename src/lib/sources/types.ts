@@ -62,6 +62,12 @@ const placeholderText: Record<string, string> = {
 
 export const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
 
+/** the URL if it's a web link, so third-party data can't slip in a javascript: one */
+export function httpUrl(value: unknown) {
+  const url = text(value);
+  return /^https?:\/\//i.test(url) ? url : undefined;
+}
+
 export const list = <T>(value: unknown): T[] => (Array.isArray(value) ? value : []);
 
 /** the English entry from a [{ lang, value }] list, falling back to the first */

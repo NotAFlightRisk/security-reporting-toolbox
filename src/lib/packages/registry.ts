@@ -1,5 +1,6 @@
 import type { Ecosystem } from '#lib/ecosystems.ts';
 import { getJson, type Outcome } from '#lib/net/fetch.ts';
+import { httpUrl } from '#lib/sources/types.ts';
 import { schemes } from '#lib/versions/schemes.ts';
 
 export interface Release {
@@ -68,7 +69,7 @@ export function repoUrl(url: string | undefined) {
     .replace(/^git:\/\//, 'https://')
     .replace(/^git@([^:]+):/, 'https://$1/')
     .replace(/^([^?#]+)\.git$/, '$1');
-  return /^https?:\/\//.test(clean) ? clean : undefined;
+  return httpUrl(clean);
 }
 
 export function sortReleases(ecosystem: Ecosystem, releases: Release[]) {
@@ -106,7 +107,7 @@ export function withDepsDevVersion(info: PackageInfo, data: DepsDevVersion): Pac
     ...info,
     licenses: data.licenses ?? [],
     repo: repoUrl(link('SOURCE_REPO')),
-    homepage: link('HOMEPAGE')
+    homepage: httpUrl(link('HOMEPAGE'))
   };
 }
 
@@ -124,7 +125,7 @@ export function fromPub(ecosystem: Ecosystem, data: PubPackage): PackageInfo {
       }))
     ),
     repo: repoUrl(pubspec.repository),
-    homepage: pubspec.homepage,
+    homepage: httpUrl(pubspec.homepage),
     description: pubspec.description,
     source: { name: 'pub.dev', url: `https://pub.dev/packages/${data.name}` }
   };

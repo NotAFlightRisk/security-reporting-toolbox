@@ -2,6 +2,7 @@ import { getJson, type Outcome } from '#lib/net/fetch.ts';
 import {
   cvssVersion,
   english,
+  httpUrl,
   list,
   parsed,
   text,
@@ -103,7 +104,7 @@ export function parseNvdCve(json: Json): NvdCve | null {
         }
       : null,
     references: list<Json>(cve.references)
-      .filter((ref) => text(ref?.url))
+      .filter((ref) => httpUrl(ref?.url))
       .map((ref) => ({ url: text(ref.url), tags: list<string>(ref.tags) }))
   };
 }
