@@ -47,6 +47,13 @@ describe('normalising registry payloads', () => {
     expect(info.repo).toBe('https://github.com/dart-lang/http/tree/master/pkgs/http');
   });
 
+  it.each(['javascript:alert(1)', 'data:text/html,hi'])('drops a %s homepage', (homepage) => {
+    const pubspec = { ...http.latest.pubspec, homepage };
+    expect(
+      fromPub(ecosystem('pub')!, { ...http, latest: { ...http.latest, pubspec } }).homepage
+    ).toBeUndefined();
+  });
+
   it('reads hex.pm, picking the GitHub link as the repo', () => {
     const info = fromHex(ecosystem('erlang')!, phoenix);
     expect(info.latest).toBe('1.8.16');

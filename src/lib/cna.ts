@@ -1,4 +1,5 @@
 import { getJson } from '#lib/net/fetch.ts';
+import { httpUrl } from '#lib/sources/types.ts';
 
 // the CVE Program's own partner list, the same file cve.org's directory is built from
 export const cnaListUrl =
@@ -47,7 +48,7 @@ function plain(html: string) {
 const links = (items: Raw[]) =>
   items
     .map((item) => ({ label: text(item.label) || 'Link', url: text(item.url) }))
-    .filter((item) => /^https?:\/\//i.test(item.url));
+    .filter((item) => httpUrl(item.url));
 
 /** turns one raw record into something flat, dropping anything unusable rather than throwing */
 export function normalise(raw: Raw): Cna | null {

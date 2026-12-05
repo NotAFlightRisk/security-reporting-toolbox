@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { brokenCve, malformedCves, osvId } from '#lib/ids.ts';
+import { brokenCve, detect, malformedCves, osvId } from '#lib/ids.ts';
+
+describe('detect', () => {
+  it.each(['AV:N/AC:L/Au:N/C:P/I:P/A:P', 'av:n/ac:l/au:n/c:p/i:p/a:p'])(
+    'sends a bare 2.0 vector like %s to the calculator',
+    (vector) => expect(detect(vector)).toEqual({ kind: 'cvss', vector })
+  );
+});
 
 describe('osvId', () => {
   it.each([

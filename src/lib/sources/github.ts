@@ -1,5 +1,14 @@
 import { getJson, type Outcome } from '#lib/net/fetch.ts';
-import { list, parsed, text, vectorVersion, weakness, type Score, type Weakness } from './types.ts';
+import {
+  httpUrl,
+  list,
+  parsed,
+  text,
+  vectorVersion,
+  weakness,
+  type Score,
+  type Weakness
+} from './types.ts';
 
 export interface AffectedPackage {
   /** GitHub's ecosystem key: npm, pip, maven, rust and so on */
@@ -53,7 +62,7 @@ export function parseAdvisory(json: unknown): Advisory | null {
   return {
     ghsa: text(advisory.ghsa_id),
     cve: text(advisory.cve_id) || null,
-    url: text(advisory.html_url) || `https://github.com/advisories/${text(advisory.ghsa_id)}`,
+    url: httpUrl(advisory.html_url) ?? `https://github.com/advisories/${text(advisory.ghsa_id)}`,
     summary: text(advisory.summary),
     description: plainText(text(advisory.description)),
     severity: text(advisory.severity),
@@ -73,7 +82,7 @@ export function parseAdvisory(json: unknown): Advisory | null {
         range: text(entry.vulnerable_version_range),
         patched: text(entry.first_patched_version) || null
       })),
-    references: list<string>(advisory.references).filter((url) => typeof url === 'string')
+    references: list<string>(advisory.references).filter((url) => httpUrl(url))
   };
 }
 
