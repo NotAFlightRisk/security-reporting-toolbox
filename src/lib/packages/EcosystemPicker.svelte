@@ -54,7 +54,12 @@
   .segments {
     @media (max-width: 40rem) {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      & .cell {
+        white-space: normal;
+        text-align: center;
+      }
     }
   }
 </style>

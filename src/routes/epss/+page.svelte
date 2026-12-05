@@ -10,6 +10,7 @@
   import { cveIds, malformedCves } from '#lib/ids.ts';
   import type { Outcome } from '#lib/net/fetch.ts';
   import { param, setParams } from '#lib/query.svelte.ts';
+  import { scrollable } from '#lib/scrollable.ts';
   import { epssHistory, lookupEpss, type EpssScore } from '#lib/sources/epss.ts';
   import { tool } from '#lib/tools.ts';
   import Guide from './Guide.svelte';
@@ -165,8 +166,9 @@
     <SourceState source="FIRST's EPSS API" outcome={scores} retry={() => load(ids)} />
 
     {#if found}
-      <div class="scroll">
+      <div class="scroll" {@attach scrollable}>
         <table>
+          <caption class="visually-hidden">EPSS scores</caption>
           <thead>
             <tr>
               <th scope="col">CVE</th>

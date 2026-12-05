@@ -1,5 +1,6 @@
 <script lang="ts">
   import Anatomy from '#lib/components/Anatomy.svelte';
+  import { scrollable } from '#lib/scrollable.ts';
   import RangeLine from './RangeLine.svelte';
 
   const ticks = ['1.4.1', '1.4.2', '1.4.3', '2.0.0', '2.1.0'];
@@ -118,7 +119,7 @@
 
 <section>
   <h2>How versions get compared</h2>
-  <div class="scroll">
+  <div class="scroll" {@attach scrollable}>
     <table>
       <thead>
         <tr><th scope="col">Rules</th><th scope="col">Used for</th></tr>

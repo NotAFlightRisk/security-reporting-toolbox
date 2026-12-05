@@ -1,5 +1,6 @@
 <script lang="ts">
   import Anatomy from '#lib/components/Anatomy.svelte';
+  import { scrollable } from '#lib/scrollable.ts';
 </script>
 
 <section>
@@ -33,7 +34,7 @@
 
 <section>
   <h2>Names work differently everywhere</h2>
-  <div class="scroll">
+  <div class="scroll" {@attach scrollable}>
     <table>
       <thead>
         <tr>
@@ -97,7 +98,7 @@
 
 <section>
   <h2>What you can paste</h2>
-  <div class="scroll">
+  <div class="scroll" {@attach scrollable}>
     <table>
       <thead>
         <tr><th scope="col">Paste</th><th scope="col">And it goes</th></tr>

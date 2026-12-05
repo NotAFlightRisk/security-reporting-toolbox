@@ -346,6 +346,10 @@ textarea {
   border: var(--hairline) solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
 }
 
 table {
@@ -435,6 +439,7 @@ table {
     margin: 0;
     padding: var(--space-3);
     overflow-x: auto;
+    white-space: pre-wrap;
     border: var(--hairline) solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);

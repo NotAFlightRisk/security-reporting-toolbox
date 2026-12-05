@@ -11,6 +11,7 @@
   import UsageTag from '#lib/cwe/UsageTag.svelte';
   import { cveId } from '#lib/ids.ts';
   import { formatDate } from '#lib/format.ts';
+  import { scrollable } from '#lib/scrollable.ts';
   import { absolute } from '#lib/site.ts';
 
   let { data } = $props();
@@ -157,7 +158,7 @@
       {#if weakness.consequences.length}
         <section>
           <h2>Common consequences</h2>
-          <div class="scroll">
+          <div class="scroll" {@attach scrollable}>
             <table>
               <thead>
                 <tr>
@@ -196,7 +197,7 @@
       {#if weakness.examples.length}
         <section>
           <h2>Observed examples</h2>
-          <div class="scroll">
+          <div class="scroll" {@attach scrollable}>
             <table>
               <thead>
                 <tr><th scope="col">Reference</th><th scope="col">What happened</th></tr>
@@ -420,6 +421,7 @@
   }
 
   .links a {
+    min-height: 24px;
     text-decoration: none;
 
     & .mono {

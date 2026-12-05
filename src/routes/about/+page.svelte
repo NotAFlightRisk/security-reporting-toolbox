@@ -1,5 +1,6 @@
 <script lang="ts">
   import Seo from '#lib/components/Seo.svelte';
+  import { scrollable } from '#lib/scrollable.ts';
   import { relatedApps, site } from '#lib/site.ts';
   import { tool, type ToolId } from '#lib/tools.ts';
 
@@ -98,7 +99,7 @@
   </ol>
 
   <h2>Where the data comes from</h2>
-  <div class="scroll">
+  <div class="scroll" {@attach scrollable}>
     <table>
       <thead>
         <tr>
