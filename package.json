@@ -14,24 +14,24 @@
     "data:cwe": "python3 scripts/cwe.py"
   },
   "devDependencies": {
-    "@sentry/browser": "^11.23.0",
-    "@sentry/vite-plugin": "^11.23.0",
+    "@sentry/browser": "^11.27.0",
+    "@sentry/vite-plugin": "^11.27.0",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.5.0",
+    "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/semver": "^7.7.1",
     "prettier": "^3.10.2",
     "prettier-plugin-svelte": "^4.2.0",
-    "svelte": "^5.60.2",
-    "svelte-check": "^4.7.9",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
-    "@lucide/svelte": "^1.88.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@lucide/svelte": "^1.91.0",
     "@renovatebot/pep440": "^6.0.1",
     "ae-cvss-calculator": "^1.0.13",
     "semver": "^7.8.6"
