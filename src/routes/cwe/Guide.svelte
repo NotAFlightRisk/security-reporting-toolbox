@@ -22,7 +22,11 @@
     ]
   ];
   const views = [
-    [1435, 'Top 25', "MITRE's yearly ranking, worked out from recently published CVEs"],
+    [
+      1477,
+      'Top 25',
+      "MITRE's yearly ranking, based on how common, severe and exploited each one is in recent CVEs"
+    ],
     [
       1003,
       'NVD simplified',

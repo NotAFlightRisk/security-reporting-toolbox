@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import type { Catalogue } from '#lib/cwe/types.ts';
-import { cweEntry, cweViews } from '#lib/server/cwe.ts';
+import { cweEntry, cweViews, viewNames } from '#lib/server/cwe.ts';
 
 const scratch = mkdtempSync(join(tmpdir(), 'cwe-'));
 afterAll(() => rmSync(scratch, { recursive: true, force: true }));
@@ -21,12 +21,12 @@ function convert(): Catalogue {
   return JSON.parse(readFileSync(out, 'utf8'));
 }
 
-describe('scripts/cwe.py on a real excerpt of CWE 5.0', () => {
+describe('scripts/cwe.py on a real excerpt of CWE 5.1', () => {
   const data = convert();
   const byId = new Map(data.weaknesses.map((entry) => [entry.id, entry]));
 
   it('keeps the catalogue version and date', () => {
-    expect([data.version, data.date]).toEqual(['5.0', '2026-10-28']);
+    expect([data.version, data.date]).toEqual(['5.1', '2026-12-16']);
   });
 
   it('flattens xhtml into paragraphs and lists', () => {
@@ -83,12 +83,17 @@ describe('the shipped catalogue', () => {
     ]);
   });
 
+  it("has MITRE's newest Top 25", () => {
+    const lists = Object.values(viewNames()).filter((name) => name.includes('CWE Top 25'));
+    expect(cweViews()[0].name).toBe(lists.sort().at(-1));
+  });
+
   it('names everything an entry page links to', () => {
     const page = cweEntry(1187)!;
     expect(page.names[908]).toBe('Use of Uninitialized Resource');
     const xss = cweEntry(79)!;
     expect(xss.names[74]).toMatch(/Downstream Component/);
-    expect(xss.views.map((view) => view.id)).toContain(1435);
+    expect(xss.views.map((view) => view.id)).toContain(1477);
     expect(cweEntry(89)!.names[137]).toBe('Data Neutralization Issues');
   });
 

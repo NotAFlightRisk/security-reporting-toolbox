@@ -18,7 +18,7 @@ HTML = "{http://www.w3.org/1999/xhtml}"
 RESEARCH = "1000"
 
 VIEWS = {
-    "1435": ("Top 25 (2025)", "pillar"),
+    "1477": ("Top 25 (2026)", "pillar"),
     "1450": ("OWASP Top 10 (2025 RC1)", "categories"),
     "1344": ("OWASP Top 10 (2021)", "categories"),
     "1003": ("NVD simplified (1003)", "children"),
