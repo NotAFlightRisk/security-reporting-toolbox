@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Weakness_Catalog xmlns="http://cwe.mitre.org/cwe-8" xmlns:html="http://www.w3.org/1999/xhtml" Name="CWE" Version="5.0" Date="2026-10-28">
+<Weakness_Catalog xmlns="http://cwe.mitre.org/cwe-8" xmlns:html="http://www.w3.org/1999/xhtml" Name="CWE" Version="5.1" Date="2026-12-16">
   <Weaknesses>
     <Weakness ID="1187" Name="DEPRECATED: Use of Uninitialized Resource" Abstraction="Base" Structure="Simple" Status="Deprecated">
       <Description>This entry has been deprecated because it was a duplicate of CWE-908. All content has been transferred to CWE-908.</Description>
@@ -275,10 +275,10 @@
         <Has_Member CWE_ID="1347" View_ID="1344" />
       </Members>
     </View>
-    <View ID="1435" Name="Weaknesses in the 2025 CWE Top 25 Most Dangerous Software Weaknesses" Type="Graph" Status="Draft">
-      <Objective>CWE entries in this view are listed in the 2025 CWE Top 25 Most Dangerous Software Weaknesses.</Objective>
+    <View ID="1477" Name="Weaknesses in the 2026 CWE Top 25 Most Dangerous Software Weaknesses" Type="Graph" Status="Draft">
+      <Objective>CWE entries in this view are listed in the 2026 CWE Top 25 Most Dangerous Software Weaknesses.</Objective>
       <Members>
-        <Has_Member CWE_ID="79" View_ID="1435" />
+        <Has_Member CWE_ID="79" View_ID="1477" />
       </Members>
     </View>
   </Views>
